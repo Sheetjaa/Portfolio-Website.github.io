@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A simulated driving system combining supervised convolutional models and reinforcement learning.">
+<meta name="theme-color" content="#f8f7f2">
+<title>Hybrid autonomous driving | Joseph Sheetz</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">JS</span> Joseph Sheetz</a>
+<ul class="nav-links"><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="resume.html">Résumé</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</nav></header>
+<main id="main" class="article-wrap"><a class="back" href="index.html#projects">← All projects</a><article><header class="article-header"><span class="label">Machine learning / Simulation &amp; control</span><h1 class="article-title">Hybrid autonomous driving</h1><p>A simulated driving system combining supervised convolutional models and reinforcement learning.</p></header><img class="case-visual" src="assets/images/driving.svg" width="640" height="360" alt="Conceptual project illustration"><div class="article-content"><h2>Project overview</h2><p>I developed a custom driving simulation to explore how supervised learning and reinforcement learning can complement one another in autonomous control.</p><h2>Data collection and training</h2><ul><li>Built an automated pipeline to capture and label gameplay images, control inputs and obstacle detections at 5 Hz.</li><li>Trained and evaluated multiple convolutional neural network architectures and reinforcement learning agents in Python and PyTorch.</li></ul><h2>Hybrid controller</h2><p>The controller dynamically switches between models based on prediction confidence. The switching thresholds are optimized using validation runs, rather than relying on the test scenarios to choose a threshold.</p><h2>Evaluation</h2><p>Standalone and hybrid controllers are benchmarked on held-out gameplay scenarios using survival time, collision rate, score and computational performance.</p><aside class="note">This is a simulation project, not an on-road autonomous driving system. Measured benchmark results will be added when available.</aside></div></article></main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Joseph Sheetz</span><span>Physics · Electrical Engineering · Autonomy</span></div></footer>
+</body>
+</html>

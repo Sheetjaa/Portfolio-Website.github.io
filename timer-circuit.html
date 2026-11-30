@@ -1,295 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Timer Circuit | Joseph Sheetz</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 768px)">
-    <style>
-        :root {
-            --primary: #07070a;
-            --secondary: #0f1114;
-            --accent: #00d9ff;
-            --accent-warm: #ff6b35;
-            --text: #e0e6ed;
-            --text-dim: #8892a6;
-            --surface: #0b0d11;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--text);
-            line-height: 1.8;
-            min-height: 100vh;
-        }
-
-        /* Modern Black/Gray Layered Grid */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(rgba(255,255,255,0.02) 2px, transparent 2px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 2px, transparent 2px);
-            background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
-            background-position: 0 0, 0 0, 0 0, 0 0;
-            mix-blend-mode: overlay;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.9;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 1rem 2rem;
-            z-index: 100;
-            background: rgba(7, 7, 10, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
-        }
-
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.5rem 0;
-        }
-
-        .logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            letter-spacing: 3px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Main Content */
-        main {
-            position: relative;
-            z-index: 10;
-            margin-top: 100px;
-            margin-bottom: 50px;
-            padding: 1rem 1.25rem;
-        }
-
-        article {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .article-header {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
-        }
-
-        .article-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 3rem;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-        }
-
-        .article-meta {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            color: var(--text-dim);
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.9rem;
-            flex-wrap: wrap;
-        }
-
-        .article-content {
-            background: rgba(15, 17, 20, 0.6);
-            border: 1px solid rgba(0, 217, 255, 0.1);
-            border-radius: 12px;
-            padding: 3rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .article-content h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.8rem;
-            margin: 2rem 0 1rem 0;
-            color: var(--accent);
-            letter-spacing: 1px;
-        }
-
-        .article-content h2:first-child {
-            margin-top: 0;
-        }
-
-        .article-content p {
-            margin-bottom: 1rem;
-            color: var(--text);
-        }
-
-        .article-content ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .article-content li {
-            margin-bottom: 0.5rem;
-        }
-
-        .highlight {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .formula {
-            background: rgba(0, 217, 255, 0.05);
-            border-left: 3px solid var(--accent);
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            font-family: 'IBM Plex Mono', monospace;
-            overflow-x: auto;
-        }
-
-        blockquote {
-            border-left: 3px solid var(--accent-warm);
-            padding-left: 1.5rem;
-            margin: 1.5rem 0;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-
-        .pdf-viewer {
-            margin: 2rem 0;
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            border-radius: 8px;
-            overflow: hidden;
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .pdf-viewer embed {
-            width: 100%;
-            height: 800px;
-            border: none;
-        }
-
-        .download-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
-            color: var(--primary);
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
-            margin: 1.5rem 0;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(0, 217, 255, 0.5);
-        }
-
-        /* Footer */
-        footer {
-            position: relative;
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-dim);
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.9rem;
-            z-index: 10;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                gap: 1rem;
-            }
-
-            .article-title {
-                font-size: 2rem;
-            }
-
-            .article-content {
-                padding: 1.5rem;
-            }
-
-            .article-meta {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .pdf-viewer embed {
-                height: 500px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Academic engineering project by Joseph Sheetz.">
+<meta name="theme-color" content="#f8f7f2">
+<title>Digital Timer Circuit Design | Joseph Sheetz</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html" class="logo">JOSEPH SHEETZ</a>
-            <ul class="nav-links">
-                <li><a href="index.html#projects">← Back</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <article>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">JS</span> Joseph Sheetz</a>
+<ul class="nav-links"><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="resume.html">Résumé</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</nav></header>
+<main class="article-wrap" id="main"><a class="back" href="index.html#archive-title">← Earlier work</a><article>
             <div class="article-header">
                 <h1 class="article-title">Digital Timer Circuit Design</h1>
                 <div class="article-meta">
@@ -334,12 +62,10 @@
 
                 <h2>Project Documentation</h2>
                 <p>Below is the complete project documentation including detailed schematics and design specifications:</p>
-                
+
                 <a href="Timer Curcit.pdf" download class="download-btn">📥 Download Full Documentation (PDF)</a>
 
-                <div class="pdf-viewer">
-                    <embed src="Timer Curcit.pdf" type="application/pdf" />
-                </div>
+
 
                 <h2>Key Learnings</h2>
                 <ul>
@@ -350,11 +76,7 @@
                     <li>Real-world considerations for circuit stability and signal integrity</li>
                 </ul>
             </div>
-        </article>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Joseph Sheetz. All rights reserved.</p>
-    </footer>
+        </article></main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Joseph Sheetz</span><span>Physics · Electrical Engineering · Autonomy</span></div></footer>
 </body>
 </html>
